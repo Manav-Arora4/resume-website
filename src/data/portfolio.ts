@@ -71,7 +71,7 @@ export const portfolio = {
   location: 'Navi Mumbai, India',
   headline: 'I build LLM and ML systems, from model training to deployed APIs.',
   intro:
-    'Final-year B.Tech student in Computer Science (AI & ML), building production LLM and agent systems end to end. As an AI Agent Intern at Qenix Labs I've built two products on my own: UpNexa, a multi-agent marketing platform, and Hermes, an automated short-form video pipeline. Before that I built an LLM pipeline that turns SEC filings into structured financial data at Plattr.io, and a YOLOv11 detector for an autonomous drone team. I work across the stack: model training, backend APIs and deployment.',
+    'Final-year B.Tech student in Computer Science (AI & ML), building production LLM and agent systems end to end. As an AI Agent Intern at Qenix Labs I’ve built two products on my own: UpNexa, a multi-agent marketing platform, and Hermes, an automated short-form video pipeline. Before that I built an LLM pipeline that turns SEC filings into structured financial data at Plattr.io, and a YOLOv11 detector for an autonomous drone team. I work across the stack: model training, backend APIs and deployment.',
   availability: 'Open to full-time roles in applied ML, LLM systems and recommender systems from June 2027.',
   availableFrom: 'Full-time from June 2027',
   resumeUrl: assetPath('Manav_Arora_Resume_Latest.pdf'),

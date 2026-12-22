@@ -71,7 +71,7 @@ export const portfolio = {
   location: 'Navi Mumbai, India',
   headline: 'I build LLM and ML systems, from model training to deployed APIs.',
   intro:
-    'Final-year B.Tech student in Computer Science (AI & ML), building production LLM and agent systems end to end. As an AI Agent Intern at Qenix Labs I’ve built two products on my own: UpNexa, a multi-agent marketing platform, and Hermes, an automated short-form video pipeline. Before that I built an LLM pipeline that turns SEC filings into structured financial data at Plattr.io, and a YOLOv11 detector for an autonomous drone team. I work across the stack: model training, backend APIs and deployment.',
+    'Final-year B.Tech student in Computer Science (AI & ML), building LLM and agent systems end to end, from model gateways to deployed apps. As an AI Agent Intern at Qenix Labs I’ve built two products on my own: UpNexa, a multi-agent marketing platform, and Hermes, an automated short-form video pipeline. Before that I built an LLM pipeline that turns SEC filings into structured financial data at Plattr.io, and a YOLOv11 detector for an autonomous drone team. I work across the stack: model training, backend APIs and deployment.',
   availability: 'Open to full-time roles in applied ML, LLM systems and recommender systems from June 2027.',
   availableFrom: 'Full-time from June 2027',
   resumeUrl: assetPath('Manav_Arora_Resume_Latest.pdf'),
@@ -92,8 +92,8 @@ export const portfolio = {
       highlights: [
         'Sole engineer on both products below: I designed, built and deployed each one myself, from the agents and backend to the dashboard.',
         'Hermes: built a pipeline that turns a topic into a finished 60-second Short, Reel or TikTok (research, script, video, voice, captions and QA), with a human review before anything is published.',
-        'Kept a finished Short at about $0.50 with an LLM layer that fails over across 3 models, and a Redis job queue with FastAPI workers that runs multi-stage jobs across 3 video and 3 image models. Also built an idea scorer that ranks video concepts on projected RPM, competition and ROI.',
-        'UpNexa: built a multi-agent marketing platform for Indian SMBs, including source-tracking research agents, a cost-tracking model gateway billed through Razorpay, and Disha, an 11-language voice assistant. More under Projects.'
+        'Kept a finished Short at about $0.50 with an LLM layer that fails over across 3 models, and a Redis job queue with FastAPI workers that runs multi-stage jobs across 3 video and 3 image models. Also built an idea scorer that ranks video concepts by expected ad revenue per 1,000 views, competition and return on cost.',
+        'UpNexa: built a multi-agent marketing platform for Indian SMBs, including research agents that keep the source of every claim, a model gateway that records each AI call’s cost and bills it through Razorpay, and Disha, an 11-language voice assistant. More under Projects.'
       ]
     },
     {
@@ -115,10 +115,8 @@ export const portfolio = {
       location: 'Mumbai',
       stack: ['YOLOv11', 'OpenCV', 'ONNX'],
       highlights: [
-        'Trained a YOLOv11 cone detector on 962 images / 1,736 annotations with augmentation and fine-tuning over 100 epochs.',
-        'Built a real-time OpenCV inference pipeline for webcam and video input, reaching 0.77 mAP50 and 0.89 precision on validation data.',
-        'Exported to ONNX for edge deployment, so inference runs across embedded systems without a cloud dependency.',
-        'College-funded team at the International Space Drone Competition (ISDC), placing 14th of 50.'
+        'Led the machine-learning work for our college-funded team at the International Space Drone Competition (ISDC), which placed 14th of 50.',
+        'Built the drone’s YOLOv11 cone detector and its on-board ONNX inference. Numbers and code under Projects.'
       ]
     }
   ] satisfies Role[],
@@ -144,12 +142,12 @@ export const portfolio = {
       },
       metrics: [
         { value: '27% → 63%', label: 'accuracy on 188 held-out field photos' },
-        { value: '99.5%', label: 'accuracy on lab photos (PlantVillage), kept' },
+        { value: '99.5%', label: 'lab-photo accuracy after the fix (PlantVillage)' },
         { value: '95%', label: 'advisor retrieval, top-3, on 20 test queries' }
       ],
       details: [
         'The problem: my first model scored 99.6% on lab photos but 27% on real field photos. Field-style augmentation plus 446 real photos in training lifted field accuracy to 63% (macro-F1 0.15 → 0.67) without losing lab accuracy.',
-        'The advisor (RAG over ChromaDB) answers only from 15 extension-service and FAO documents. Automated checks confirmed that every quoted reading, citation and number in all 837 test answers was real.',
+        'The advisor (RAG over ChromaDB) answers only from 15 extension-service and FAO documents. Retrieval was tested on 20 symptom queries (95% found the right document in the top 3). Separately, it wrote advice for 837 sets of real sensor readings, and automated checks confirmed every quoted reading, citation and number in all 837 was real.',
         'The sensor node (temperature, humidity, soil moisture, pH) sends readings over authenticated HTTPS to a React dashboard and an Android app, in a 3D-printed case I designed.'
       ],
       stack: ['PyTorch', 'EfficientNet', 'FastAPI', 'ChromaDB', 'React', 'ESP32-S3', 'build123d'],
@@ -171,7 +169,7 @@ export const portfolio = {
         'Built the research agents so every claim keeps its source and is labelled measured, cited or assumed, with a confidence level.',
         'Built a model gateway across OpenAI, Anthropic and DeepSeek that records each call’s real cost and bills it to the customer through Razorpay.',
         'Built Disha, a voice assistant in 11 Indian languages that moves around the app for the user and only acts after they confirm.',
-        'Integrated the Meta, YouTube and Google Business Profile APIs, so approved posts publish to Instagram straight from the platform.'
+        'Integrated the Meta, YouTube and Google Business Profile APIs, and published the platform’s first live Instagram post through them.'
       ],
       stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis'],
       demoUrl: 'https://upnexa.in',
@@ -182,6 +180,7 @@ export const portfolio = {
       kind: 'personal',
       category: 'ml',
       date: 'Jul 2026',
+      context: '56 stars on GitHub',
       summary:
         'A full-stack recommender for Steam players. You sign in with Steam, it reads your library, and it suggests games you don’t own yet. Trained on 11M+ user–game interactions across 50K+ games.',
       image: {
@@ -210,9 +209,9 @@ export const portfolio = {
       summary:
         'A personal follow-up to my Plattr.io internship, focused on the part that pipeline didn’t do: answering questions about SEC 10-K annual reports with a citation to the exact filing behind every figure.',
       metrics: [
-        { value: '81%', label: 'answers fully grounded in the filing' },
-        { value: '100%', label: 'citations pointing to a real passage' },
-        { value: '16', label: 'questions in the hand-written eval set' }
+        { value: '81%', label: 'answers with the expected figure (13 of 16)' },
+        { value: '100%', label: 'citations to a passage that exists in the filing' },
+        { value: '16', label: 'hand-written test questions' }
       ],
       details: [
         'Pulls 10-Ks straight from SEC EDGAR (Apple, Microsoft, JPMorgan, Tesla and Walmart by default), cleans them and splits them into chunks that keep ticker, year and accession number.',

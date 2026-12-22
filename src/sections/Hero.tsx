@@ -1,5 +1,18 @@
 import { FiArrowUpRight, FiFileText } from 'react-icons/fi';
+import { m, type Variants } from 'motion/react';
+import { ease } from '../components/ease';
 import { portfolio } from '../data/portfolio';
+
+// The hero plays once on load: kicker, then the headline word by word, then the intro and facts.
+const rise: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  show: (delay: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, ease, delay } })
+};
+const words: Variants = { show: { transition: { staggerChildren: 0.045, delayChildren: 0.12 } } };
+const word: Variants = {
+  hidden: { opacity: 0, y: '0.45em' },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease } }
+};
 
 export function Hero() {
   const [currentRole] = portfolio.experience;
@@ -7,17 +20,26 @@ export function Hero() {
 
   return (
     <section id="top" className="hero">
-      <div className="container">
-        <p className="hero-kicker reveal">
+      <m.div className="container" initial="hidden" animate="show">
+        <m.h1 className="hero-name" variants={rise} custom={0.05}>
+          {portfolio.name}
+        </m.h1>
+        <m.p className="hero-kicker" variants={rise}>
           {portfolio.title} <span aria-hidden="true">·</span> {portfolio.location}
-        </p>
-        <h1 className="hero-title reveal">
-          <span className="visually-hidden">{portfolio.name}. </span>
-          {portfolio.headline}
-        </h1>
+        </m.p>
+        <m.p className="hero-title" variants={words}>
+          <span className="visually-hidden">{portfolio.headline}</span>
+          <span aria-hidden="true">
+            {portfolio.headline.split(' ').map((w, i) => (
+              <m.span key={`${w}-${i}`} className="hero-word" variants={word}>
+                {w}{' '}
+              </m.span>
+            ))}
+          </span>
+        </m.p>
 
         <div className="hero-grid">
-          <div className="reveal">
+          <m.div variants={rise} custom={0.55}>
             <p className="hero-intro">{portfolio.intro}</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
@@ -28,9 +50,9 @@ export function Hero() {
                 Résumé (PDF)
               </a>
             </div>
-          </div>
+          </m.div>
 
-          <dl className="hero-facts reveal">
+          <m.dl className="hero-facts" variants={rise} custom={0.7}>
             <div>
               <dt>Now</dt>
               <dd>
@@ -66,9 +88,9 @@ export function Hero() {
                 <a href={`mailto:${portfolio.email}`}>Email</a>
               </dd>
             </div>
-          </dl>
+          </m.dl>
         </div>
-      </div>
+      </m.div>
     </section>
   );
 }

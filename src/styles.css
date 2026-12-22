@@ -356,6 +356,13 @@ button {
   letter-spacing: 0.02em;
 }
 
+.hero-name {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 .hero-title {
   max-width: 16ch;
   font-family: var(--font-serif);
@@ -527,9 +534,23 @@ button {
   color: var(--text);
 }
 
+.project-tab {
+  position: relative;
+}
+
 .project-tab[aria-selected='true'] {
-  border-bottom-color: var(--accent);
   color: var(--text);
+}
+
+/* Underline that slides between tabs (animated with Motion's shared layout) */
+.project-tab-indicator {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 .project-tab:focus-visible {
@@ -538,20 +559,44 @@ button {
   border-radius: 4px 4px 0 0;
 }
 
-.project-list[role='tabpanel'] {
-  animation: tab-in 0.3s ease both;
+/* Headline words animate one by one; inline-block lets each word rise on its own */
+.hero-word {
+  display: inline-block;
+  white-space: pre;
 }
 
-@keyframes tab-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+/* Cursor-following glow on project media, in the style of Magic UI's Magic Card */
+.project-figure.glow {
+  position: relative;
+  transition: border-color 250ms ease, transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-figure.glow::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--gx) var(--gy), color-mix(in srgb, var(--accent) 16%, transparent), transparent 45%);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+@media (hover: hover) {
+  .project-figure.glow:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    transform: translateY(-3px);
+  }
+
+  .project-figure.glow:hover::after {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-list[role='tabpanel'] {
-    animation: none;
+  .project-figure.glow,
+  .project-figure.glow:hover {
+    transform: none;
   }
 }
 
@@ -790,17 +835,20 @@ button {
     display: contents;
   }
 
-  .project.has-image .project-figure {
+  .project.has-image .metrics {
     order: 1;
+  }
+
+  .project.has-image .project-figure {
+    order: 2;
     margin-top: 1.5rem;
   }
 
-  .project.has-image .metrics,
   .project.has-image .project-details,
   .project.has-image .tags,
   .project.has-image .project-links,
   .project.has-image .project-note {
-    order: 2;
+    order: 3;
   }
 }
 
@@ -1066,6 +1114,9 @@ button {
 }
 
 .contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   width: fit-content;
   text-decoration: none;
 }

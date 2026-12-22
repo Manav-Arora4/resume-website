@@ -1,6 +1,9 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { FiArrowUpRight, FiDownload, FiGithub, FiLock } from 'react-icons/fi';
+import { AnimatePresence, m } from 'motion/react';
 import { ModelViewer } from '../components/ModelViewer';
+import { ease } from '../components/ease';
+import { GlowFigure, NumberTicker } from '../components/motion';
 import { Section } from '../components/Section';
 import { portfolio, projectCategories, projectKindLabels, type Project, type ProjectCategory } from '../data/portfolio';
 
@@ -74,16 +77,38 @@ export function Projects() {
             >
               {category.label}
               <span aria-hidden="true">{count}</span>
+              {selected ? (
+                <m.span
+                  className="project-tab-indicator"
+                  layoutId="project-tab-indicator"
+                  transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+                />
+              ) : null}
             </button>
           );
         })}
       </div>
 
-      <div className="project-list" role="tabpanel" id="project-panel" aria-labelledby={`tab-${active}`} key={active}>
+      <AnimatePresence mode="wait" initial={false}>
+      <m.div
+        className="project-list"
+        role="tabpanel"
+        id="project-panel"
+        aria-labelledby={`tab-${active}`}
+        key={active}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0, transition: { duration: 0.12 } }}
+        transition={{ duration: 0.2 }}
+      >
         {projects.map((project, index) => (
-          <article
+          <m.article
             key={project.title}
             className={`project${project.image || project.model3d ? ' has-image' : ''}`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+            transition={{ duration: 0.6, ease, delay: Math.min(index, 2) * 0.08 }}
           >
             <div className="project-text">
               <p className="project-index">
@@ -100,7 +125,9 @@ export function Projects() {
                   {project.metrics.map((metric) => (
                     <div key={metric.label}>
                       <dt>{metric.label}</dt>
-                      <dd>{metric.value}</dd>
+                      <dd>
+                        <NumberTicker value={metric.value} />
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -122,7 +149,7 @@ export function Projects() {
             </div>
 
             {project.model3d ? (
-              <figure className="project-figure project-figure-3d">
+              <GlowFigure className="project-figure project-figure-3d">
                 <ModelViewer src={project.model3d.src} label={`3D model: ${project.model3d.caption}`} />
                 <figcaption>
                   <span>{project.model3d.caption}</span>
@@ -130,17 +157,18 @@ export function Projects() {
                     <FiDownload aria-hidden="true" /> STEP file
                   </a>
                 </figcaption>
-              </figure>
+              </GlowFigure>
             ) : null}
 
             {project.image ? (
-              <figure className="project-figure">
+              <GlowFigure className="project-figure">
                 <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
-              </figure>
+              </GlowFigure>
             ) : null}
-          </article>
+          </m.article>
         ))}
-      </div>
+      </m.div>
+      </AnimatePresence>
     </Section>
   );
 }

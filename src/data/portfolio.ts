@@ -215,13 +215,14 @@ export const portfolio = {
         fit: 'contain'
       },
       metrics: [
-        { value: '14×', label: 'faster than scikit-learn (Rust tree, 1M rows)' },
-        { value: '2×', label: 'faster NumPy tree after profiling' },
+        { value: '5 of 5', label: 'models fastest in Rust on 16 threads (1M rows)' },
+        { value: '15×', label: 'faster than scikit-learn (Rust tree, 1M rows)' },
         { value: '97.1%', label: 'MNIST accuracy, same in all three' }
       ],
       details: [
         'Every model gives the same result in all three versions, and the neural-network loss curves match to 6 significant digits. That took one shared config, the same data files and start weights, and switching off scikit-learn’s extras (Adam, L2, momentum, shuffling).',
-        'Profiling drove the speed-ups: sorting each feature once at the root made the NumPy tree 2× faster and quicker than scikit-learn’s, and flame graphs found a 7% win in Rust logistic regression.',
+        'Profiling drove the speed-ups: sorting each feature once at the root made the NumPy tree 2× faster and quicker than scikit-learn’s. Flame graphs led to running Rust linear and logistic regression over row chunks in parallel (4× and 10× on 16 threads, with bit-identical weights), so plain gradient descent now ties scikit-learn’s closed-form solve and beats its lbfgs.',
+        'Bigger MNIST batches use the 16 threads better (3.6× at batch 512) but cost accuracy. Scaling the learning rate with the batch won most of it back: 95.1% → 96.9% at batch 128.',
         'A lesson from it: my first Rust linear regression was 7× slower than NumPy because it read the matrix column by column. One pass over contiguous rows brought it level.',
         'Rust is called from Python through PyO3 for a few milliseconds of overhead at most, and CI runs pytest and cargo test on every push.'
       ],

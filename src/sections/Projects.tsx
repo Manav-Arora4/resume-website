@@ -1,6 +1,8 @@
-import { FiArrowUpRight, FiGithub, FiLock } from 'react-icons/fi';
+import { useRef, useState, type KeyboardEvent } from 'react';
+import { FiArrowUpRight, FiDownload, FiGithub, FiLock } from 'react-icons/fi';
+import { ModelViewer } from '../components/ModelViewer';
 import { Section } from '../components/Section';
-import { portfolio, type Project } from '../data/portfolio';
+import { portfolio, projectCategories, type Project, type ProjectCategory } from '../data/portfolio';
 
 function ProjectLinks({ project }: { project: Project }) {
   if (project.confidential) {
@@ -29,11 +31,59 @@ function ProjectLinks({ project }: { project: Project }) {
 }
 
 export function Projects() {
+  const [active, setActive] = useState<ProjectCategory>('ai');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const projects = portfolio.projects.filter((project) => project.category === active);
+
+  // Arrow keys move between tabs, as in a standard ARIA tablist
+  const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = projectCategories.length - 1;
+    let next: number | null = null;
+    if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
+    else if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = last;
+    if (next === null) return;
+    event.preventDefault();
+    setActive(projectCategories[next].id);
+    tabRefs.current[next]?.focus();
+  };
+
   return (
     <Section id="projects" label="Selected work" title="Projects">
-      <div className="project-list">
-        {portfolio.projects.map((project, index) => (
-          <article key={project.title} className={`project reveal${project.image ? ' has-image' : ''}`}>
+      <div className="project-tabs" role="tablist" aria-label="Project areas">
+        {projectCategories.map((category, index) => {
+          const selected = category.id === active;
+          const count = portfolio.projects.filter((project) => project.category === category.id).length;
+          return (
+            <button
+              key={category.id}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`tab-${category.id}`}
+              aria-selected={selected}
+              aria-controls="project-panel"
+              tabIndex={selected ? 0 : -1}
+              className="project-tab"
+              onClick={() => setActive(category.id)}
+              onKeyDown={(event) => onTabKey(event, index)}
+            >
+              {category.label}
+              <span aria-hidden="true">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="project-list" role="tabpanel" id="project-panel" aria-labelledby={`tab-${active}`} key={active}>
+        {projects.map((project, index) => (
+          <article
+            key={project.title}
+            className={`project${project.image || project.model3d ? ' has-image' : ''}`}
+          >
             <div className="project-text">
               <p className="project-index">
                 {String(index + 1).padStart(2, '0')}
@@ -68,6 +118,18 @@ export function Projects() {
 
               <ProjectLinks project={project} />
             </div>
+
+            {project.model3d ? (
+              <figure className="project-figure project-figure-3d">
+                <ModelViewer src={project.model3d.src} label={`3D model: ${project.model3d.caption}`} />
+                <figcaption>
+                  <span>{project.model3d.caption}</span>
+                  <a href={project.model3d.downloadUrl} download>
+                    <FiDownload aria-hidden="true" /> STEP file
+                  </a>
+                </figcaption>
+              </figure>
+            ) : null}
 
             {project.image ? (
               <figure className="project-figure">

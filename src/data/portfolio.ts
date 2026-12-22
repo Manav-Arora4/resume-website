@@ -5,12 +5,22 @@ export type Metric = {
   label: string;
 };
 
+export type ProjectCategory = 'ai' | 'ml' | 'data';
+
+export const projectCategories: { id: ProjectCategory; label: string }[] = [
+  { id: 'ai', label: 'AI' },
+  { id: 'ml', label: 'ML' },
+  { id: 'data', label: 'Data Analytics / Science' }
+];
+
 export type Project = {
   title: string;
+  category: ProjectCategory;
   summary: string;
   context?: string;
   date?: string;
   image?: { src: string; alt: string };
+  model3d?: { src: string; downloadUrl: string; caption: string };
   metrics: Metric[];
   details: string[];
   stack: string[];
@@ -48,7 +58,7 @@ export const portfolio = {
   location: 'Navi Mumbai, India',
   headline: 'I build machine learning systems that make it to production.',
   intro:
-    'Final-year B.Tech student in Computer Science (AI & ML), currently building an automated short-form video pipeline as an AI Agent Intern at Qenix Labs. Before that I built an LLM pipeline that turns SEC filings into structured financial data at Plattr.io, and a YOLOv11 detector for an autonomous drone team. I work across the stack: model training, backend APIs and deployment.',
+    'Final-year B.Tech student in Computer Science (AI & ML), building production LLM and agent systems end to end. As an AI Agent Intern at Qenix Labs I build UpNexa, a multi-agent marketing platform, and Hermes, an automated short-form video pipeline. Before that I built an LLM pipeline that turns SEC filings into structured financial data at Plattr.io, and a YOLOv11 detector for an autonomous drone team. I work across the stack: model training, backend APIs and deployment.',
   availability: 'Open to full-time roles in applied ML, LLM systems and recommender systems from June 2027.',
   resumeUrl: assetPath('Manav_Arora_Resume_Latest.pdf'),
   email: 'manav-manu-arora@outlook.com',
@@ -64,12 +74,12 @@ export const portfolio = {
       company: 'Qenix Labs',
       period: 'Oct 2026 – present',
       location: 'Mumbai',
-      stack: ['FastAPI', 'Redis', 'PostgreSQL', 'Next.js', 'FFmpeg', 'OpenRouter'],
+      stack: ['FastAPI', 'Redis', 'PostgreSQL', 'Next.js', 'TypeScript', 'FFmpeg', 'OpenRouter'],
       highlights: [
-        'Building an end-to-end pipeline for 60-second vertical videos (Shorts, Reels, TikTok): trend research, script, video and voice generation, FFmpeg assembly with captions, automated QA and a human review gate before publishing.',
-        'Designed a Redis-backed job queue and worker service on FastAPI and PostgreSQL, with a Next.js dashboard, running multi-stage jobs across 3 video models, 3 image models and S3-compatible storage.',
-        'Engineered a multi-provider LLM layer with automatic failover across 3 models and cost-optimised defaults, keeping a finished Short at about $0.50.',
-        'Built an idea-analysis module that scores concepts on projected RPM, competition and ROI, plus a competitor-video teardown tool that extracts a retention blueprint and writes an original script from it, across 4 content niches.'
+        'Hermes: built a pipeline that turns a topic into a finished 60-second Short, Reel or TikTok (research, script, video, voice, captions and QA) with human review before publishing.',
+        'Kept a finished Short at about $0.50 with a multi-provider LLM layer that fails over across 3 models, and a Redis job queue with a FastAPI worker service running multi-stage jobs across 3 video and 3 image models.',
+        'UpNexa: built a multi-tenant AI marketing platform for Indian SMBs where 24 specialised agents research a business and its competitors, then draft on-brand posts, images and video ads that a person approves.',
+        'Built a model gateway (OpenAI, Anthropic, DeepSeek) that tracks each call’s real cost and bills it via Razorpay, and Disha, an 11-language voice assistant that acts only after the user confirms.'
       ]
     },
     {
@@ -106,7 +116,52 @@ export const portfolio = {
   },
   projects: [
     {
+      title: 'DeepCrop — AI crop-health platform',
+      category: 'ai',
+      date: 'Dec 2026',
+      summary:
+        'A crop-health platform for tomato growers: a leaf-disease classifier that holds up in the field, a RAG advisor that answers only from cited farming sources, and an ESP32-S3 sensor node streaming live soil and air readings.',
+      model3d: {
+        src: assetPath('deepcrop/field-unit.json'),
+        downloadUrl: assetPath('deepcrop/deepcrop-field-unit.step'),
+        caption: 'The field sensor unit, modelled in build123d. Drag to rotate.'
+      },
+      metrics: [
+        { value: '27→63%', label: 'real-world leaf accuracy' },
+        { value: '95%', label: 'top-3 retrieval accuracy' },
+        { value: '837/837', label: 'advisor answers passed checks' }
+      ],
+      details: [
+        'Fixed a lab-to-field gap with field-style augmentation: macro-F1 went from 0.15 to 0.67 while EfficientNet-B0 kept 99.5% on PlantVillage.',
+        'The ChromaDB advisor cites its sources; every test answer passed automated checks on citations, readings and numbers.',
+        'An ESP32-S3 node (temperature, humidity, soil moisture, pH) streams over authenticated HTTPS to a React dashboard and an Android app, in a 3D-printed case I designed.'
+      ],
+      stack: ['PyTorch', 'FastAPI', 'ChromaDB', 'React', 'ESP32-S3', 'build123d'],
+      githubUrl: 'https://github.com/Manav-Arora4/DeepCrop'
+    },
+    {
+      title: 'UpNexa — AI marketing for Indian SMBs',
+      category: 'ai',
+      context: 'Built at Qenix Labs',
+      summary:
+        'A multi-tenant marketing platform where 24 specialised agents research a business’s market and competitors, then draft on-brand posts, images and video ads that a person approves before anything is published.',
+      metrics: [
+        { value: '24', label: 'specialised agents' },
+        { value: '11', label: 'languages in the voice assistant' },
+        { value: '3', label: 'LLM providers behind one gateway' }
+      ],
+      details: [
+        'Research keeps its sources: every claim is labelled measured, cited or assumed, with a confidence level.',
+        'A model gateway across OpenAI, Anthropic and DeepSeek tracks each call’s real cost and bills it through Razorpay.',
+        'Disha, the voice assistant, navigates the app and acts only after the user confirms.',
+        'Meta, YouTube and Google Business Profile integrations; the first live Instagram post went out through the platform.'
+      ],
+      stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis'],
+      demoUrl: 'https://upnexa.in'
+    },
+    {
       title: 'Steam game recommender',
+      category: 'ml',
       date: 'Jul 2026',
       summary:
         'A full-stack hybrid recommender for Steam: Bayesian Personalized Ranking blended with 384-dim FAISS embeddings and MMR re-ranking for diversity, trained on 11M+ interactions across 50K+ games.',
@@ -130,6 +185,7 @@ export const portfolio = {
     },
     {
       title: 'Financial statement analyzer',
+      category: 'ai',
       context: 'Built at Plattr.io',
       summary:
         'An LLM pipeline that reads SEC 10-Q filings and produces structured financial datasets and risk signals, exposed through a REST API.',
@@ -147,6 +203,7 @@ export const portfolio = {
     },
     {
       title: 'Project Airavat — cone detection',
+      category: 'ml',
       context: 'ISDC, with OutPulse — placed 14th of 50',
       summary:
         'A YOLOv11 model that detects traffic cones in images, webcam feeds and aerial video so a drone can navigate in real time.',
@@ -168,6 +225,7 @@ export const portfolio = {
     },
     {
       title: 'Phishing email detector',
+      category: 'ml',
       date: 'Mar 2026',
       summary:
         'An NLP classifier for phishing emails that uses text, URL patterns and HTML structure, served through a FastAPI backend and a browser extension.',
@@ -185,6 +243,7 @@ export const portfolio = {
     },
     {
       title: 'FPS prediction',
+      category: 'data',
       summary:
         'A regression model that estimates in-game frame rate from hardware configuration, resolution and graphics settings.',
       metrics: [],
@@ -194,15 +253,18 @@ export const portfolio = {
     }
   ] satisfies Project[],
   skills: [
-    { category: 'LLMs & RAG', items: ['LangChain', 'FAISS', 'Hugging Face', 'OpenAI API', 'Anthropic API', 'OpenRouter'] },
+    {
+      category: 'LLMs & agents',
+      items: ['OpenAI API', 'Anthropic API', 'OpenRouter', 'Ollama', 'LangChain', 'RAG', 'ChromaDB', 'FAISS', 'pgvector', 'Hugging Face']
+    },
     {
       category: 'ML & AI',
       items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'NLP', 'Computer vision', 'Recommender systems', 'YOLO', 'OpenCV']
     },
-    { category: 'Backend', items: ['FastAPI', 'Flask', 'React', 'Next.js', 'FFmpeg'] },
-    { category: 'Languages', items: ['Python', 'SQL', 'C#', 'JavaScript'] },
+    { category: 'Backend & frontend', items: ['FastAPI', 'Flask', 'SQLAlchemy', 'Next.js', 'React', 'Tailwind', 'FFmpeg'] },
+    { category: 'Languages', items: ['Python', 'TypeScript', 'SQL', 'C#'] },
     { category: 'Databases', items: ['PostgreSQL', 'Redis', 'MongoDB', 'MySQL'] },
-    { category: 'Cloud & DevOps', items: ['Docker', 'Git', 'ONNX Runtime', 'Vercel', 'Render', 'Neon', 'Upstash'] },
+    { category: 'Cloud & DevOps', items: ['Docker', 'Git', 'GitHub Actions', 'Playwright', 'ONNX Runtime', 'Vercel', 'Render', 'Neon', 'Upstash'] },
     { category: 'Data & analytics', items: ['pandas', 'NumPy', 'Matplotlib', 'Power BI', 'Jupyter'] }
   ] satisfies SkillGroup[],
   certificates: [

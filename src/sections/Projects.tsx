@@ -163,8 +163,15 @@ export function Projects() {
             ) : null}
 
             {project.image ? (
-              <GlowFigure className="project-figure">
-                <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
+              <GlowFigure className={`project-figure${project.image.fit === 'contain' ? ' project-figure-contain' : ''}`}>
+                {project.image.fit === 'contain' ? (
+                  // Charts are small at card size, so they open full size in a new tab
+                  <a href={project.image.src} target="_blank" rel="noreferrer" aria-label={`${project.image.alt} (opens full size)`}>
+                    <img src={project.image.src} alt="" width={1430} height={585} loading="lazy" decoding="async" />
+                  </a>
+                ) : (
+                  <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
+                )}
               </GlowFigure>
             ) : null}
           </m.article>

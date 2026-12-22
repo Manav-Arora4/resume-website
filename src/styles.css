@@ -812,6 +812,21 @@ button {
   box-shadow: var(--shadow);
 }
 
+.project-figure-contain {
+  background: #fff;
+}
+
+.project-figure-contain a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.project-figure.project-figure-contain img {
+  aspect-ratio: 1430 / 585;
+  object-fit: contain;
+  object-position: center;
+}
+
 .project-figure img {
   width: 100%;
   aspect-ratio: 4 / 3;

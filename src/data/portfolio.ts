@@ -30,7 +30,8 @@ export type Project = {
   summary: string;
   context?: string;
   date?: string;
-  image?: { src: string; alt: string };
+  // fit 'contain' shows the whole image (charts); the default crops screenshots to fill the frame
+  image?: { src: string; alt: string; fit?: 'contain' };
   model3d?: { src: string; downloadUrl: string; caption: string };
   metrics: Metric[];
   details: string[];
@@ -200,6 +201,32 @@ export const portfolio = {
       stack: ['Python', 'FastAPI', 'FAISS', 'React', 'PostgreSQL', 'Redis'],
       githubUrl: 'https://github.com/Manav-Arora4/game-recommendation-system',
       demoUrl: 'https://recommendation-btw-sand.vercel.app/'
+    },
+    {
+      title: 'ML Three Ways — NumPy vs scikit-learn vs Rust',
+      kind: 'personal',
+      category: 'ml',
+      date: 'Dec 2026',
+      summary:
+        'Five models (linear and logistic regression, K-Means, a decision tree and a neural network) each built three ways: from scratch in NumPy, with scikit-learn, and in Rust called from Python. All three are trained on the same data with the same settings, then compared on accuracy, speed and memory.',
+      image: {
+        src: assetPath('project-ml-three-ways.png'),
+        alt: 'Bar chart of training time per model for NumPy, scikit-learn and Rust on 1 core and all cores, on a log scale',
+        fit: 'contain'
+      },
+      metrics: [
+        { value: '14×', label: 'faster than scikit-learn (Rust tree, 1M rows)' },
+        { value: '2×', label: 'faster NumPy tree after profiling' },
+        { value: '97.1%', label: 'MNIST accuracy, same in all three' }
+      ],
+      details: [
+        'Every model gives the same result in all three versions, and the neural-network loss curves match to 6 significant digits. That took one shared config, the same data files and start weights, and switching off scikit-learn’s extras (Adam, L2, momentum, shuffling).',
+        'Profiling drove the speed-ups: sorting each feature once at the root made the NumPy tree 2× faster and quicker than scikit-learn’s, and flame graphs found a 7% win in Rust logistic regression.',
+        'A lesson from it: my first Rust linear regression was 7× slower than NumPy because it read the matrix column by column. One pass over contiguous rows brought it level.',
+        'Rust is called from Python through PyO3 for a few milliseconds of overhead at most, and CI runs pytest and cargo test on every push.'
+      ],
+      stack: ['Python', 'NumPy', 'scikit-learn', 'Rust', 'PyO3', 'rayon'],
+      githubUrl: 'https://github.com/Manav-Arora4/ML-Three-Ways'
     },
     {
       title: 'FinRAG-Mini — cited answers from 10-K filings',

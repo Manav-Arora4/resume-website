@@ -90,10 +90,9 @@ export const portfolio = {
       location: 'Mumbai',
       stack: ['FastAPI', 'Redis', 'PostgreSQL', 'Next.js', 'TypeScript', 'FFmpeg', 'OpenRouter'],
       highlights: [
-        'Hermes: built a pipeline that turns a topic into a finished 60-second Short, Reel or TikTok (research, script, video, voice, captions and QA) with human review before publishing.',
-        'Kept a finished Short at about $0.50 with a multi-provider LLM layer that fails over across 3 models, and a Redis job queue with a FastAPI worker service running multi-stage jobs across 3 video and 3 image models.',
-        'UpNexa: built a multi-tenant AI marketing platform for Indian SMBs where 24 specialised agents research a business and its competitors, then draft on-brand posts, images and video ads that a person approves.',
-        'Built a model gateway (OpenAI, Anthropic, DeepSeek) that tracks each call’s real cost and bills it via Razorpay, and Disha, an 11-language voice assistant that acts only after the user confirms.'
+        'Hermes: built a pipeline that turns a topic into a finished 60-second Short, Reel or TikTok (research, script, video, voice, captions and QA), with a human review before anything is published.',
+        'Kept a finished Short at about $0.50 with an LLM layer that fails over across 3 models, and a Redis job queue with FastAPI workers that runs multi-stage jobs across 3 video and 3 image models. Also built an idea scorer that ranks video concepts on projected RPM, competition and ROI.',
+        'UpNexa: built the source-tracking research agents, a cost-tracking model gateway billed through Razorpay, and Disha, an 11-language voice assistant, for a multi-agent marketing platform for Indian SMBs. More under Projects.'
       ]
     },
     {
@@ -266,21 +265,6 @@ export const portfolio = {
       ],
       stack: ['Python', 'scikit-learn', 'pandas', 'Jupyter'],
       githubUrl: 'https://github.com/Manav-Arora4/regression-benchmark'
-    },
-    {
-      title: 'Financial statement analyzer',
-      kind: 'internship',
-      category: 'ai',
-      context: 'Plattr.io, May – Jul 2025',
-      summary:
-        'An LLM pipeline that reads SEC 10-Q quarterly filings and turns them into structured financial datasets and risk signals, served through a REST API.',
-      metrics: [],
-      details: [
-        'Splits long filings into chunks so OpenAI and Anthropic models can extract metrics, risk factors and company signals within their context limits.',
-        'Outputs 18 metadata fields per filing; 14 Flask endpoints serve filings, insider trades and earnings transcripts pulled from SEC-API and FMP.'
-      ],
-      stack: ['Python', 'Flask', 'OpenAI', 'Anthropic', 'SEC-API'],
-      confidential: true
     },
     {
       title: 'Phishing email detector',

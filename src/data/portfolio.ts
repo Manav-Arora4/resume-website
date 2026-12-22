@@ -140,7 +140,7 @@ export const portfolio = {
       model3d: {
         src: assetPath('deepcrop/field-unit.json'),
         downloadUrl: assetPath('deepcrop/deepcrop-field-unit.step'),
-        caption: 'The field sensor unit I modelled in build123d. Drag to rotate.'
+        caption: 'The field sensor unit I modelled in build123d. Drag sideways to rotate.'
       },
       metrics: [
         { value: '27% → 63%', label: 'accuracy on 188 held-out field photos' },

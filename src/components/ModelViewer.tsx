@@ -61,6 +61,9 @@ export function ModelViewer({ src, label }: { src: string; label: string }) {
         // Stop spinning once someone grabs it
         controls.addEventListener('start', () => (controls.autoRotate = false));
         controls.update();
+        // OrbitControls sets touch-action: none, which traps a phone user's scroll on the canvas.
+        // pan-y hands vertical swipes back to the page; horizontal drags still rotate the model.
+        renderer.domElement.style.touchAction = 'pan-y';
 
         scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a4, 1.05));
         const sun = new THREE.DirectionalLight(0xffffff, 1.1);

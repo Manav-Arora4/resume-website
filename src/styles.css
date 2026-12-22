@@ -563,6 +563,9 @@ button {
 .model-viewer {
   position: relative;
   aspect-ratio: 4 / 4.2;
+  /* Landscape phones: keep the whole model on screen */
+  max-height: 80vh;
+  max-height: 80svh;
   background: radial-gradient(120% 90% at 50% 30%, var(--surface) 0%, var(--bg) 100%);
 }
 
@@ -602,6 +605,8 @@ button {
 
 .project-figure-3d figcaption a {
   display: inline-flex;
+  min-height: 2.75rem;
+  margin-block: -0.5rem;
   align-items: center;
   gap: 0.375rem;
   color: var(--text);
@@ -1092,6 +1097,9 @@ button {
 }
 
 .footer-inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   text-decoration: none;
 }
 

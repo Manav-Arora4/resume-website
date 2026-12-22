@@ -184,6 +184,25 @@ export const portfolio = {
       demoUrl: 'https://recommendation-btw-sand.vercel.app/'
     },
     {
+      title: 'FinRAG-Mini — cited answers from 10-K filings',
+      category: 'ai',
+      date: 'Aug 2026',
+      summary:
+        'A RAG system that answers questions about SEC 10-K annual reports and cites the filing behind every figure. It pulls filings straight from EDGAR and covers Apple, Microsoft, JPMorgan, Tesla and Walmart by default.',
+      metrics: [
+        { value: '100%', label: 'citation validity' },
+        { value: '81%', label: 'factual grounding' },
+        { value: '1.00', label: 'MRR on the eval set' }
+      ],
+      details: [
+        'Pipeline: EDGAR ingestion and cleaning, paragraph-aware chunking (~650 words, 100 overlap) that keeps ticker, year and accession number, BGE-small embeddings in ChromaDB, then Groq for the answer.',
+        'Ships with its own evaluation: factual, strategic, comparative and refusal questions, scored on retrieval, grounding and citations.',
+        'Tested to refuse, not guess, when the filings don’t hold the answer.'
+      ],
+      stack: ['Python', 'ChromaDB', 'sentence-transformers', 'Groq', 'SEC EDGAR'],
+      githubUrl: 'https://github.com/Manav-Arora4/RAG-bot-SEC-filings'
+    },
+    {
       title: 'Financial statement analyzer',
       category: 'ai',
       context: 'Built at Plattr.io',
@@ -240,6 +259,26 @@ export const portfolio = {
       ],
       stack: ['Python', 'scikit-learn', 'FastAPI', 'Naive Bayes'],
       githubUrl: 'https://github.com/Manav-Arora4/PhishingDetector'
+    },
+    {
+      title: 'Flight delay prediction — a regression benchmark',
+      category: 'data',
+      date: 'Aug 2026',
+      summary:
+        'A benchmark of 7 regression models on all 6.97M US domestic flights from 2024, predicting arrival delay using only what is known before take-off, written up as a full research paper.',
+      metrics: [
+        { value: '0.947', label: 'R² (Ridge, held-out)' },
+        { value: '13.4 min', label: 'RMSE' },
+        { value: '6.97M', label: 'flights' }
+      ],
+      details: [
+        'Strict leakage protocol: every post-departure column (wheels-on, taxi times, air time, delay attributions) is removed before feature engineering.',
+        'Ridge matches OLS and degree-2 polynomial models while training 4× faster than OLS, at about 2.6 µs per prediction.',
+        'Shows why Random Forest collapses (R² 0.20) when square-root feature sampling meets thousands of sparse one-hot columns.',
+        'A notebook per stage, 5-fold cross-validation and saved models, reproducible from the raw BTS data.'
+      ],
+      stack: ['Python', 'scikit-learn', 'pandas', 'Jupyter'],
+      githubUrl: 'https://github.com/Manav-Arora4/regression-benchmark'
     },
     {
       title: 'FPS prediction',

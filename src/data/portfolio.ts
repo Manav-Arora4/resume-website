@@ -71,7 +71,7 @@ export const portfolio = {
   location: 'Navi Mumbai, India',
   headline: 'I build LLM and ML systems, from model training to deployed APIs.',
   intro:
-    'Final-year B.Tech student in Computer Science (AI & ML), building production LLM and agent systems end to end. As an AI Agent Intern at Qenix Labs I work on UpNexa, a multi-agent marketing platform, and Hermes, an automated short-form video pipeline. Before that I built an LLM pipeline that turns SEC filings into structured financial data at Plattr.io, and a YOLOv11 detector for an autonomous drone team. I work across the stack: model training, backend APIs and deployment.',
+    'Final-year B.Tech student in Computer Science (AI & ML), building production LLM and agent systems end to end. As an AI Agent Intern at Qenix Labs I've built two products on my own: UpNexa, a multi-agent marketing platform, and Hermes, an automated short-form video pipeline. Before that I built an LLM pipeline that turns SEC filings into structured financial data at Plattr.io, and a YOLOv11 detector for an autonomous drone team. I work across the stack: model training, backend APIs and deployment.',
   availability: 'Open to full-time roles in applied ML, LLM systems and recommender systems from June 2027.',
   availableFrom: 'Full-time from June 2027',
   resumeUrl: assetPath('Manav_Arora_Resume_Latest.pdf'),
@@ -90,9 +90,10 @@ export const portfolio = {
       location: 'Mumbai',
       stack: ['FastAPI', 'Redis', 'PostgreSQL', 'Next.js', 'TypeScript', 'FFmpeg', 'OpenRouter'],
       highlights: [
+        'Sole engineer on both products below: I designed, built and deployed each one myself, from the agents and backend to the dashboard.',
         'Hermes: built a pipeline that turns a topic into a finished 60-second Short, Reel or TikTok (research, script, video, voice, captions and QA), with a human review before anything is published.',
         'Kept a finished Short at about $0.50 with an LLM layer that fails over across 3 models, and a Redis job queue with FastAPI workers that runs multi-stage jobs across 3 video and 3 image models. Also built an idea scorer that ranks video concepts on projected RPM, competition and ROI.',
-        'UpNexa: built the source-tracking research agents, a cost-tracking model gateway billed through Razorpay, and Disha, an 11-language voice assistant, for a multi-agent marketing platform for Indian SMBs. More under Projects.'
+        'UpNexa: built a multi-agent marketing platform for Indian SMBs, including source-tracking research agents, a cost-tracking model gateway billed through Razorpay, and Disha, an 11-language voice assistant. More under Projects.'
       ]
     },
     {
@@ -158,13 +159,13 @@ export const portfolio = {
       title: 'UpNexa — AI marketing for Indian SMBs',
       kind: 'internship',
       category: 'ai',
-      context: 'Qenix Labs, Oct 2026 – present',
+      context: 'Qenix Labs · sole engineer · Oct 2026 – present',
       image: {
         src: assetPath('project-upnexa.jpg'),
         alt: 'UpNexa’s home page: “Your business, now always visible, active and growing”, with plan, create, festival-campaign, grow and track features'
       },
       summary:
-        'A marketing platform for small Indian businesses. AI agents research a business’s market and competitors, then draft on-brand posts, images and video ads. Nothing is published until the owner approves it.',
+        'A marketing platform for small Indian businesses that I designed and built on my own. AI agents research a business’s market and competitors, then draft on-brand posts, images and video ads. Nothing is published until the owner approves it.',
       metrics: [],
       details: [
         'Built the research agents so every claim keeps its source and is labelled measured, cited or assumed, with a confidence level.',

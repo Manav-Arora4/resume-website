@@ -90,8 +90,8 @@ export const portfolio = {
       location: 'Mumbai',
       stack: ['FastAPI', 'Redis', 'PostgreSQL', 'Next.js', 'TypeScript', 'FFmpeg', 'OpenRouter'],
       highlights: [
-        'Sole engineer on both products below: I designed, built and deployed each one myself, from the agents and backend to the dashboard.',
-        'Hermes: built a pipeline that turns a topic into a finished 60-second Short, Reel or TikTok (research, script, video, voice, captions and QA), with a human review before anything is published.',
+        'Qenix Labs is a development lab that builds software, websites and services for a group of connected companies, including UpNexa. I’m the sole engineer on the two products below: I designed, built and deployed each one myself, from the agents and backend to the dashboard.',
+        'Hermes: built a pipeline that turns a topic into a finished 60-second Short, Reel or TikTok (research, script, video, voice, captions and QA), with a human review before anything is published. Hermes is an internal tool: it has produced many finished Shorts, which aren’t public.',
         'Kept a finished Short at about $0.50 with an LLM layer that fails over across 3 models, and a Redis job queue with FastAPI workers that runs multi-stage jobs across 3 video and 3 image models. Also built an idea scorer that ranks video concepts by expected ad revenue per 1,000 views, competition and return on cost.',
         'UpNexa: built a multi-agent marketing platform for Indian SMBs, including research agents that keep the source of every claim, a model gateway that records each AI call’s cost and bills it through Razorpay, and Disha, an 11-language voice assistant. More under Projects.'
       ]
@@ -131,10 +131,10 @@ export const portfolio = {
       title: 'DeepCrop — AI crop-health platform',
       kind: 'academic',
       category: 'ai',
-      context: 'Final-year university project',
+      context: 'Final-year university project · solo',
       date: 'Dec 2026',
       summary:
-        'A crop-health platform for tomato growers with three parts: a leaf-disease classifier that works on real field photos, not just lab images; an advisor that answers only from cited farming sources; and an ESP32-S3 sensor node I designed and built, streaming live soil and air readings.',
+        'A crop-health platform for tomato growers that I built on my own, with three parts: a leaf-disease classifier that works on real field photos, not just lab images; an advisor that answers only from cited farming sources; and an ESP32-S3 sensor node, streaming live soil and air readings.',
       model3d: {
         src: assetPath('deepcrop/field-unit.json'),
         downloadUrl: assetPath('deepcrop/deepcrop-field-unit.step'),
@@ -244,46 +244,6 @@ export const portfolio = {
       ],
       stack: ['Python', 'YOLOv11', 'OpenCV', 'ONNX'],
       githubUrl: 'https://github.com/Manav-Arora4/ProjectAiravat'
-    },
-    {
-      title: 'Flight delay prediction — a regression benchmark',
-      kind: 'personal',
-      category: 'data',
-      date: 'Aug 2026',
-      summary:
-        'A benchmark of 7 regression models on all 6.97M US domestic flights from 2024. It predicts arrival delay from what is known when the flight departs, including the departure delay itself, with nothing recorded after take-off.',
-      metrics: [
-        { value: '0.947', label: 'R² (Ridge, held-out test set)' },
-        { value: '13.4 min', label: 'RMSE' },
-        { value: '6.97M', label: 'flights' }
-      ],
-      details: [
-        'Departure delay does most of the work: arrival delay is close to departure delay plus a carrier and route offset, which is why simple linear models match decision trees here.',
-        'Leakage protocol: every post-departure column (wheels-on, taxi times, air time, delay causes) is removed before feature engineering.',
-        'Ridge matched plain linear regression while training 4× faster, at about 2.6 µs per prediction.',
-        'A documented failure case: Random Forest with default square-root feature sampling scored R² 0.20, because among ~12,450 one-hot columns it rarely got to split on departure delay.'
-      ],
-      stack: ['Python', 'scikit-learn', 'pandas', 'Jupyter'],
-      githubUrl: 'https://github.com/Manav-Arora4/regression-benchmark'
-    },
-    {
-      title: 'Phishing email detector',
-      kind: 'personal',
-      category: 'ml',
-      date: 'Mar 2026',
-      summary:
-        'An NLP classifier for phishing emails that uses text, URL patterns and HTML structure, served through a FastAPI backend and a browser extension.',
-      metrics: [
-        { value: '96.7%', label: 'accuracy' },
-        { value: '0.953', label: 'F1 score' },
-        { value: '~1.9%', label: 'false-positive rate' }
-      ],
-      details: [
-        'Trained on 164K+ emails with a 20K-token vocabulary.',
-        'Under 100 ms per prediction, with a feedback loop for retraining.'
-      ],
-      stack: ['Python', 'scikit-learn', 'FastAPI', 'Naive Bayes'],
-      githubUrl: 'https://github.com/Manav-Arora4/PhishingDetector'
     }
   ] satisfies Project[],
   skills: [

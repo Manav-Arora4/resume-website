@@ -38,10 +38,12 @@ export function Projects() {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const inTab = (project: Project, tab: ProjectCategory | 'all') => tab === 'all' || project.category === tab;
   const projects = portfolio.projects.filter((project) => inTab(project, active));
+  // A tab only shows when it has projects, so removing the last one in an area hides its tab
+  const visibleCategories = projectCategories.filter((category) => portfolio.projects.some((project) => inTab(project, category.id)));
 
   // Arrow keys move between tabs, as in a standard ARIA tablist
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const last = projectCategories.length - 1;
+    const last = visibleCategories.length - 1;
     let next: number | null = null;
     if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
     else if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
@@ -49,14 +51,14 @@ export function Projects() {
     else if (event.key === 'End') next = last;
     if (next === null) return;
     event.preventDefault();
-    setActive(projectCategories[next].id);
+    setActive(visibleCategories[next].id);
     tabRefs.current[next]?.focus();
   };
 
   return (
     <Section id="projects" label="Selected work" title="Projects">
       <div className="project-tabs" role="tablist" aria-label="Project areas">
-        {projectCategories.map((category, index) => {
+        {visibleCategories.map((category, index) => {
           const selected = category.id === active;
           const count = portfolio.projects.filter((project) => inTab(project, category.id)).length;
           return (

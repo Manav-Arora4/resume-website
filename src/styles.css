@@ -8,6 +8,7 @@
   --line: #e2ddd2;
   --accent: #b93d0a;
   --accent-contrast: #ffffff;
+  --kind-academic: #2f6a4f;
   --shadow: 0 1px 2px rgb(29 27 24 / 0.06), 0 8px 24px rgb(29 27 24 / 0.06);
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -31,6 +32,7 @@
     --line: #2e2c28;
     --accent: #ff8a4c;
     --accent-contrast: #1a0d05;
+    --kind-academic: #7fc8a3;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
     color-scheme: dark;
   }
@@ -44,6 +46,7 @@
   --line: #2e2c28;
   --accent: #ff8a4c;
   --accent-contrast: #1a0d05;
+  --kind-academic: #7fc8a3;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
   color-scheme: dark;
 }
@@ -635,6 +638,27 @@ button {
 
 .project-index span::before {
   content: '— ';
+}
+
+.project-kind {
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.project-kind-internship {
+  color: var(--accent);
+}
+
+.project-kind-academic {
+  color: var(--kind-academic);
+}
+
+.project-kind-personal {
+  color: var(--text);
 }
 
 .project h3 {

@@ -13,9 +13,18 @@ export const projectCategories: { id: ProjectCategory; label: string }[] = [
   { id: 'data', label: 'Data Analytics / Science' }
 ];
 
+export type ProjectKind = 'internship' | 'personal' | 'academic';
+
+export const projectKindLabels: Record<ProjectKind, string> = {
+  internship: 'Internship work',
+  personal: 'Personal project',
+  academic: 'Academic project'
+};
+
 export type Project = {
   title: string;
   category: ProjectCategory;
+  kind: ProjectKind;
   summary: string;
   context?: string;
   date?: string;
@@ -26,6 +35,8 @@ export type Project = {
   stack: string[];
   githubUrl?: string;
   demoUrl?: string;
+  // Link text for demoUrl; defaults to "Live demo". Internship products use their site name instead.
+  demoLabel?: string;
   confidential?: boolean;
 };
 
@@ -117,7 +128,9 @@ export const portfolio = {
   projects: [
     {
       title: 'DeepCrop — AI crop-health platform',
+      kind: 'academic',
       category: 'ai',
+      context: 'Final-year university project',
       date: 'Dec 2026',
       summary:
         'A crop-health platform for tomato growers: a leaf-disease classifier that holds up in the field, a RAG advisor that answers only from cited farming sources, and an ESP32-S3 sensor node streaming live soil and air readings.',
@@ -141,8 +154,13 @@ export const portfolio = {
     },
     {
       title: 'UpNexa — AI marketing for Indian SMBs',
+      kind: 'internship',
       category: 'ai',
       context: 'Built at Qenix Labs',
+      image: {
+        src: assetPath('project-upnexa.jpg'),
+        alt: 'UpNexa’s home page: “Your business, now always visible, active and growing”, with plan, create, festival-campaign, grow and track features'
+      },
       summary:
         'A multi-tenant marketing platform where 24 specialised agents research a business’s market and competitors, then draft on-brand posts, images and video ads that a person approves before anything is published.',
       metrics: [
@@ -157,10 +175,12 @@ export const portfolio = {
         'Meta, YouTube and Google Business Profile integrations; the first live Instagram post went out through the platform.'
       ],
       stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis'],
-      demoUrl: 'https://upnexa.in'
+      demoUrl: 'https://upnexa.in',
+      demoLabel: 'Visit upnexa.in'
     },
     {
       title: 'Steam game recommender',
+      kind: 'personal',
       category: 'ml',
       date: 'Jul 2026',
       summary:
@@ -185,6 +205,7 @@ export const portfolio = {
     },
     {
       title: 'FinRAG-Mini — cited answers from 10-K filings',
+      kind: 'personal',
       category: 'ai',
       date: 'Aug 2026',
       summary:
@@ -204,6 +225,7 @@ export const portfolio = {
     },
     {
       title: 'Financial statement analyzer',
+      kind: 'internship',
       category: 'ai',
       context: 'Built at Plattr.io',
       summary:
@@ -222,8 +244,9 @@ export const portfolio = {
     },
     {
       title: 'Project Airavat — cone detection',
+      kind: 'academic',
       category: 'ml',
-      context: 'ISDC, with OutPulse — placed 14th of 50',
+      context: 'OutPulse, college-funded ISDC team — placed 14th of 50',
       summary:
         'A YOLOv11 model that detects traffic cones in images, webcam feeds and aerial video so a drone can navigate in real time.',
       image: {
@@ -244,6 +267,7 @@ export const portfolio = {
     },
     {
       title: 'Phishing email detector',
+      kind: 'personal',
       category: 'ml',
       date: 'Mar 2026',
       summary:
@@ -262,6 +286,7 @@ export const portfolio = {
     },
     {
       title: 'Flight delay prediction — a regression benchmark',
+      kind: 'personal',
       category: 'data',
       date: 'Aug 2026',
       summary:
@@ -282,6 +307,7 @@ export const portfolio = {
     },
     {
       title: 'FPS prediction',
+      kind: 'personal',
       category: 'data',
       summary:
         'A regression model that estimates in-game frame rate from hardware configuration, resolution and graphics settings.',

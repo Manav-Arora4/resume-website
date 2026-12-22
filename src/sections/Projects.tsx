@@ -2,7 +2,7 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { FiArrowUpRight, FiDownload, FiGithub, FiLock } from 'react-icons/fi';
 import { ModelViewer } from '../components/ModelViewer';
 import { Section } from '../components/Section';
-import { portfolio, projectCategories, type Project, type ProjectCategory } from '../data/portfolio';
+import { portfolio, projectCategories, projectKindLabels, type Project, type ProjectCategory } from '../data/portfolio';
 
 function ProjectLinks({ project }: { project: Project }) {
   if (project.confidential) {
@@ -18,7 +18,7 @@ function ProjectLinks({ project }: { project: Project }) {
     <div className="project-links">
       {project.demoUrl ? (
         <a className="button button-primary" href={project.demoUrl} target="_blank" rel="noreferrer">
-          Live demo <FiArrowUpRight aria-hidden="true" />
+          {project.demoLabel ?? 'Live demo'} <FiArrowUpRight aria-hidden="true" />
         </a>
       ) : null}
       {project.githubUrl ? (
@@ -87,6 +87,7 @@ export function Projects() {
             <div className="project-text">
               <p className="project-index">
                 {String(index + 1).padStart(2, '0')}
+                <strong className={`project-kind project-kind-${project.kind}`}>{projectKindLabels[project.kind]}</strong>
                 {project.date ? <span>{project.date}</span> : null}
                 {project.context ? <span>{project.context}</span> : null}
               </p>

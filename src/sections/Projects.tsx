@@ -31,9 +31,10 @@ function ProjectLinks({ project }: { project: Project }) {
 }
 
 export function Projects() {
-  const [active, setActive] = useState<ProjectCategory>('ai');
+  const [active, setActive] = useState<ProjectCategory | 'all'>('all');
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const projects = portfolio.projects.filter((project) => project.category === active);
+  const inTab = (project: Project, tab: ProjectCategory | 'all') => tab === 'all' || project.category === tab;
+  const projects = portfolio.projects.filter((project) => inTab(project, active));
 
   // Arrow keys move between tabs, as in a standard ARIA tablist
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -54,7 +55,7 @@ export function Projects() {
       <div className="project-tabs" role="tablist" aria-label="Project areas">
         {projectCategories.map((category, index) => {
           const selected = category.id === active;
-          const count = portfolio.projects.filter((project) => project.category === category.id).length;
+          const count = portfolio.projects.filter((project) => inTab(project, category.id)).length;
           return (
             <button
               key={category.id}

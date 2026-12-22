@@ -7,18 +7,20 @@ export type Metric = {
 
 export type ProjectCategory = 'ai' | 'ml' | 'data';
 
-export const projectCategories: { id: ProjectCategory; label: string }[] = [
+export const projectCategories: { id: ProjectCategory | 'all'; label: string }[] = [
+  { id: 'all', label: 'All' },
   { id: 'ai', label: 'AI' },
   { id: 'ml', label: 'ML' },
   { id: 'data', label: 'Data Analytics / Science' }
 ];
 
-export type ProjectKind = 'internship' | 'personal' | 'academic';
+export type ProjectKind = 'internship' | 'personal' | 'academic' | 'competition';
 
 export const projectKindLabels: Record<ProjectKind, string> = {
   internship: 'Internship work',
   personal: 'Personal project',
-  academic: 'Academic project'
+  academic: 'Academic project',
+  competition: 'Competition'
 };
 
 export type Project = {
@@ -65,12 +67,13 @@ export type Certificate = {
 // Update this one file to refresh copy, links, projects, skills, and certificates across the site.
 export const portfolio = {
   name: 'Manav Arora',
-  title: 'AI & Machine Learning Engineer',
+  title: 'Final-year AI/ML student',
   location: 'Navi Mumbai, India',
-  headline: 'I build machine learning systems that make it to production.',
+  headline: 'I build LLM and ML systems, from model training to deployed APIs.',
   intro:
-    'Final-year B.Tech student in Computer Science (AI & ML), building production LLM and agent systems end to end. As an AI Agent Intern at Qenix Labs I build UpNexa, a multi-agent marketing platform, and Hermes, an automated short-form video pipeline. Before that I built an LLM pipeline that turns SEC filings into structured financial data at Plattr.io, and a YOLOv11 detector for an autonomous drone team. I work across the stack: model training, backend APIs and deployment.',
+    'Final-year B.Tech student in Computer Science (AI & ML), building production LLM and agent systems end to end. As an AI Agent Intern at Qenix Labs I work on UpNexa, a multi-agent marketing platform, and Hermes, an automated short-form video pipeline. Before that I built an LLM pipeline that turns SEC filings into structured financial data at Plattr.io, and a YOLOv11 detector for an autonomous drone team. I work across the stack: model training, backend APIs and deployment.',
   availability: 'Open to full-time roles in applied ML, LLM systems and recommender systems from June 2027.',
+  availableFrom: 'Full-time from June 2027',
   resumeUrl: assetPath('Manav_Arora_Resume_Latest.pdf'),
   email: 'manav-manu-arora@outlook.com',
   phone: '+91 89289 86507',
@@ -106,11 +109,11 @@ export const portfolio = {
       ]
     },
     {
-      role: 'Machine Learning Engineer',
-      company: 'OutPulse (open source)',
+      role: 'Machine Learning Lead',
+      company: 'OutPulse, college-funded drone team (ISDC)',
       period: 'Dec 2024 – Feb 2025',
       location: 'Mumbai',
-      stack: ['YOLOv11', 'OpenCV', 'ONNX', 'LiDAR'],
+      stack: ['YOLOv11', 'OpenCV', 'ONNX'],
       highlights: [
         'Trained a YOLOv11 cone detector on 962 images / 1,736 annotations with augmentation and fine-tuning over 100 epochs.',
         'Built a real-time OpenCV inference pipeline for webcam and video input, reaching 0.77 mAP50 and 0.89 precision on validation data.',
@@ -133,46 +136,42 @@ export const portfolio = {
       context: 'Final-year university project',
       date: 'Dec 2026',
       summary:
-        'A crop-health platform for tomato growers: a leaf-disease classifier that holds up in the field, a RAG advisor that answers only from cited farming sources, and an ESP32-S3 sensor node streaming live soil and air readings.',
+        'A crop-health platform for tomato growers with three parts: a leaf-disease classifier that works on real field photos, not just lab images; an advisor that answers only from cited farming sources; and an ESP32-S3 sensor node I designed and built, streaming live soil and air readings.',
       model3d: {
         src: assetPath('deepcrop/field-unit.json'),
         downloadUrl: assetPath('deepcrop/deepcrop-field-unit.step'),
-        caption: 'The field sensor unit, modelled in build123d. Drag to rotate.'
+        caption: 'The field sensor unit I modelled in build123d. Drag to rotate.'
       },
       metrics: [
-        { value: '27→63%', label: 'real-world leaf accuracy' },
-        { value: '95%', label: 'top-3 retrieval accuracy' },
-        { value: '837/837', label: 'advisor answers passed checks' }
+        { value: '27% → 63%', label: 'accuracy on 188 held-out field photos' },
+        { value: '99.5%', label: 'accuracy on lab photos (PlantVillage), kept' },
+        { value: '95%', label: 'advisor retrieval, top-3, on 20 test queries' }
       ],
       details: [
-        'Fixed a lab-to-field gap with field-style augmentation: macro-F1 went from 0.15 to 0.67 while EfficientNet-B0 kept 99.5% on PlantVillage.',
-        'The ChromaDB advisor cites its sources; every test answer passed automated checks on citations, readings and numbers.',
-        'An ESP32-S3 node (temperature, humidity, soil moisture, pH) streams over authenticated HTTPS to a React dashboard and an Android app, in a 3D-printed case I designed.'
+        'The problem: my first model scored 99.6% on lab photos but 27% on real field photos. Field-style augmentation plus 446 real photos in training lifted field accuracy to 63% (macro-F1 0.15 → 0.67) without losing lab accuracy.',
+        'The advisor (RAG over ChromaDB) answers only from 15 extension-service and FAO documents. Automated checks confirmed that every quoted reading, citation and number in all 837 test answers was real.',
+        'The sensor node (temperature, humidity, soil moisture, pH) sends readings over authenticated HTTPS to a React dashboard and an Android app, in a 3D-printed case I designed.'
       ],
-      stack: ['PyTorch', 'FastAPI', 'ChromaDB', 'React', 'ESP32-S3', 'build123d'],
+      stack: ['PyTorch', 'EfficientNet', 'FastAPI', 'ChromaDB', 'React', 'ESP32-S3', 'build123d'],
       githubUrl: 'https://github.com/Manav-Arora4/DeepCrop'
     },
     {
       title: 'UpNexa — AI marketing for Indian SMBs',
       kind: 'internship',
       category: 'ai',
-      context: 'Built at Qenix Labs',
+      context: 'Qenix Labs, Oct 2026 – present',
       image: {
         src: assetPath('project-upnexa.jpg'),
         alt: 'UpNexa’s home page: “Your business, now always visible, active and growing”, with plan, create, festival-campaign, grow and track features'
       },
       summary:
-        'A multi-tenant marketing platform where 24 specialised agents research a business’s market and competitors, then draft on-brand posts, images and video ads that a person approves before anything is published.',
-      metrics: [
-        { value: '24', label: 'specialised agents' },
-        { value: '11', label: 'languages in the voice assistant' },
-        { value: '3', label: 'LLM providers behind one gateway' }
-      ],
+        'A marketing platform for small Indian businesses. AI agents research a business’s market and competitors, then draft on-brand posts, images and video ads. Nothing is published until the owner approves it.',
+      metrics: [],
       details: [
-        'Research keeps its sources: every claim is labelled measured, cited or assumed, with a confidence level.',
-        'A model gateway across OpenAI, Anthropic and DeepSeek tracks each call’s real cost and bills it through Razorpay.',
-        'Disha, the voice assistant, navigates the app and acts only after the user confirms.',
-        'Meta, YouTube and Google Business Profile integrations; the first live Instagram post went out through the platform.'
+        'Built the research agents so every claim keeps its source and is labelled measured, cited or assumed, with a confidence level.',
+        'Built a model gateway across OpenAI, Anthropic and DeepSeek that records each call’s real cost and bills it to the customer through Razorpay.',
+        'Built Disha, a voice assistant in 11 Indian languages that moves around the app for the user and only acts after they confirm.',
+        'Integrated the Meta, YouTube and Google Business Profile APIs, so approved posts publish to Instagram straight from the platform.'
       ],
       stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis'],
       demoUrl: 'https://upnexa.in',
@@ -184,20 +183,20 @@ export const portfolio = {
       category: 'ml',
       date: 'Jul 2026',
       summary:
-        'A full-stack hybrid recommender for Steam: Bayesian Personalized Ranking blended with 384-dim FAISS embeddings and MMR re-ranking for diversity, trained on 11M+ interactions across 50K+ games.',
+        'A full-stack recommender for Steam players. You sign in with Steam, it reads your library, and it suggests games you don’t own yet. Trained on 11M+ user–game interactions across 50K+ games.',
       image: {
         src: assetPath('project-game-recommendation.png'),
         alt: 'The recommender’s “For You” page showing ranked game picks with match percentages'
       },
       metrics: [
-        { value: '17.8%', label: 'HitRate@20' },
+        { value: '17.8%', label: 'HitRate@20, vs 1.0% for a popularity baseline' },
         { value: '<50 ms', label: 'response time' },
         { value: '11M+', label: 'interactions' }
       ],
       details: [
-        'Steam sign-in and library sync, so recommendations come from what you actually own.',
-        'ANN search plus Redis caching keeps responses under 50 ms.',
-        'Deployed on Render and Vercel with Neon Postgres and Upstash Redis.'
+        'Combines collaborative filtering (Bayesian Personalized Ranking) with 384-dim content embeddings searched through FAISS.',
+        'A final MMR re-ranking step adds variety, trading a little hit rate (17.8% → 17.2%) for less repetitive lists.',
+        'Approximate nearest-neighbour search plus Redis caching keep responses under 50 ms. Deployed on Render and Vercel with Neon Postgres and Upstash Redis.'
       ],
       stack: ['Python', 'FastAPI', 'FAISS', 'React', 'PostgreSQL', 'Redis'],
       githubUrl: 'https://github.com/Manav-Arora4/game-recommendation-system',
@@ -209,46 +208,28 @@ export const portfolio = {
       category: 'ai',
       date: 'Aug 2026',
       summary:
-        'A RAG system that answers questions about SEC 10-K annual reports and cites the filing behind every figure. It pulls filings straight from EDGAR and covers Apple, Microsoft, JPMorgan, Tesla and Walmart by default.',
+        'A personal follow-up to my Plattr.io internship, focused on the part that pipeline didn’t do: answering questions about SEC 10-K annual reports with a citation to the exact filing behind every figure.',
       metrics: [
-        { value: '100%', label: 'citation validity' },
-        { value: '81%', label: 'factual grounding' },
-        { value: '1.00', label: 'MRR on the eval set' }
+        { value: '81%', label: 'answers fully grounded in the filing' },
+        { value: '100%', label: 'citations pointing to a real passage' },
+        { value: '16', label: 'questions in the hand-written eval set' }
       ],
       details: [
-        'Pipeline: EDGAR ingestion and cleaning, paragraph-aware chunking (~650 words, 100 overlap) that keeps ticker, year and accession number, BGE-small embeddings in ChromaDB, then Groq for the answer.',
-        'Ships with its own evaluation: factual, strategic, comparative and refusal questions, scored on retrieval, grounding and citations.',
-        'Tested to refuse, not guess, when the filings don’t hold the answer.'
+        'Pulls 10-Ks straight from SEC EDGAR (Apple, Microsoft, JPMorgan, Tesla and Walmart by default), cleans them and splits them into chunks that keep ticker, year and accession number.',
+        'BGE-small embeddings in ChromaDB for retrieval; Groq writes the answer from the retrieved passages only.',
+        'The eval set mixes factual, strategic, comparative and refusal questions. 3 of the 16 answers missed the expected figure; every citation still pointed to a real passage.'
       ],
       stack: ['Python', 'ChromaDB', 'sentence-transformers', 'Groq', 'SEC EDGAR'],
       githubUrl: 'https://github.com/Manav-Arora4/RAG-bot-SEC-filings'
     },
     {
-      title: 'Financial statement analyzer',
-      kind: 'internship',
-      category: 'ai',
-      context: 'Built at Plattr.io',
-      summary:
-        'An LLM pipeline that reads SEC 10-Q filings and produces structured financial datasets and risk signals, exposed through a REST API.',
-      metrics: [
-        { value: '45+', label: '10-Q filings processed' },
-        { value: '14', label: 'REST endpoints' },
-        { value: '18', label: 'metadata fields' }
-      ],
-      details: [
-        'Chunked LLM processing across OpenAI and Anthropic models to stay inside context limits.',
-        'Pulls filings, insider trades and earnings transcripts from SEC-API and FMP.'
-      ],
-      stack: ['Python', 'Flask', 'OpenAI', 'Anthropic', 'SEC-API'],
-      confidential: true
-    },
-    {
       title: 'Project Airavat — cone detection',
-      kind: 'academic',
+      kind: 'competition',
       category: 'ml',
-      context: 'OutPulse, college-funded ISDC team — placed 14th of 50',
+      date: 'Feb 2025',
+      context: 'ML lead, OutPulse (college-funded ISDC team) — placed 14th of 50',
       summary:
-        'A YOLOv11 model that detects traffic cones in images, webcam feeds and aerial video so a drone can navigate in real time.',
+        'The vision model for our team’s drone at the International Space Drone Competition: a YOLOv11 detector that finds traffic cones in camera and aerial video so the drone can navigate in real time.',
       image: {
         src: assetPath('cone-detection.jpg'),
         alt: 'Model output on a street scene with seven cones detected at 0.91–0.98 confidence'
@@ -260,10 +241,46 @@ export const portfolio = {
       ],
       details: [
         'Trained on 962 images with 1,736 annotations, using augmentation and fine-tuning over 100 epochs.',
-        'Exported to ONNX so inference runs on-board, with no cloud dependency.'
+        'Exported to ONNX so inference runs on the drone, with no cloud dependency.'
       ],
-      stack: ['Python', 'YOLOv11', 'OpenCV', 'ONNX', 'LiDAR'],
+      stack: ['Python', 'YOLOv11', 'OpenCV', 'ONNX'],
       githubUrl: 'https://github.com/Manav-Arora4/ProjectAiravat'
+    },
+    {
+      title: 'Flight delay prediction — a regression benchmark',
+      kind: 'personal',
+      category: 'data',
+      date: 'Aug 2026',
+      summary:
+        'A benchmark of 7 regression models on all 6.97M US domestic flights from 2024. It predicts arrival delay from what is known when the flight departs, including the departure delay itself, with nothing recorded after take-off.',
+      metrics: [
+        { value: '0.947', label: 'R² (Ridge, held-out test set)' },
+        { value: '13.4 min', label: 'RMSE' },
+        { value: '6.97M', label: 'flights' }
+      ],
+      details: [
+        'Departure delay does most of the work: arrival delay is close to departure delay plus a carrier and route offset, which is why simple linear models match decision trees here.',
+        'Leakage protocol: every post-departure column (wheels-on, taxi times, air time, delay causes) is removed before feature engineering.',
+        'Ridge matched plain linear regression while training 4× faster, at about 2.6 µs per prediction.',
+        'A documented failure case: Random Forest with default square-root feature sampling scored R² 0.20, because among ~12,450 one-hot columns it rarely got to split on departure delay.'
+      ],
+      stack: ['Python', 'scikit-learn', 'pandas', 'Jupyter'],
+      githubUrl: 'https://github.com/Manav-Arora4/regression-benchmark'
+    },
+    {
+      title: 'Financial statement analyzer',
+      kind: 'internship',
+      category: 'ai',
+      context: 'Plattr.io, May – Jul 2025',
+      summary:
+        'An LLM pipeline that reads SEC 10-Q quarterly filings and turns them into structured financial datasets and risk signals, served through a REST API.',
+      metrics: [],
+      details: [
+        'Splits long filings into chunks so OpenAI and Anthropic models can extract metrics, risk factors and company signals within their context limits.',
+        'Outputs 18 metadata fields per filing; 14 Flask endpoints serve filings, insider trades and earnings transcripts pulled from SEC-API and FMP.'
+      ],
+      stack: ['Python', 'Flask', 'OpenAI', 'Anthropic', 'SEC-API'],
+      confidential: true
     },
     {
       title: 'Phishing email detector',
@@ -279,42 +296,10 @@ export const portfolio = {
       ],
       details: [
         'Trained on 164K+ emails with a 20K-token vocabulary.',
-        'Sub-100 ms inference, with a feedback loop for retraining.'
+        'Under 100 ms per prediction, with a feedback loop for retraining.'
       ],
       stack: ['Python', 'scikit-learn', 'FastAPI', 'Naive Bayes'],
       githubUrl: 'https://github.com/Manav-Arora4/PhishingDetector'
-    },
-    {
-      title: 'Flight delay prediction — a regression benchmark',
-      kind: 'personal',
-      category: 'data',
-      date: 'Aug 2026',
-      summary:
-        'A benchmark of 7 regression models on all 6.97M US domestic flights from 2024, predicting arrival delay using only what is known before take-off, written up as a full research paper.',
-      metrics: [
-        { value: '0.947', label: 'R² (Ridge, held-out)' },
-        { value: '13.4 min', label: 'RMSE' },
-        { value: '6.97M', label: 'flights' }
-      ],
-      details: [
-        'Strict leakage protocol: every post-departure column (wheels-on, taxi times, air time, delay attributions) is removed before feature engineering.',
-        'Ridge matches OLS and degree-2 polynomial models while training 4× faster than OLS, at about 2.6 µs per prediction.',
-        'Shows why Random Forest collapses (R² 0.20) when square-root feature sampling meets thousands of sparse one-hot columns.',
-        'A notebook per stage, 5-fold cross-validation and saved models, reproducible from the raw BTS data.'
-      ],
-      stack: ['Python', 'scikit-learn', 'pandas', 'Jupyter'],
-      githubUrl: 'https://github.com/Manav-Arora4/regression-benchmark'
-    },
-    {
-      title: 'FPS prediction',
-      kind: 'personal',
-      category: 'data',
-      summary:
-        'A regression model that estimates in-game frame rate from hardware configuration, resolution and graphics settings.',
-      metrics: [],
-      details: ['Covers data cleaning, feature encoding, model comparison and error analysis.'],
-      stack: ['Python', 'scikit-learn', 'pandas'],
-      githubUrl: 'https://github.com/Manav-Arora4/fpsPrediction'
     }
   ] satisfies Project[],
   skills: [

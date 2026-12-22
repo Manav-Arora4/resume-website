@@ -39,6 +39,13 @@ export function Hero() {
               </dd>
             </div>
             <div>
+              <dt>Available</dt>
+              <dd>
+                {portfolio.availableFrom}
+                <span>Applied ML, LLM and recommender roles</span>
+              </dd>
+            </div>
+            <div>
               <dt>Studying</dt>
               <dd>
                 Final year, B.Tech CS (AI &amp; ML)
